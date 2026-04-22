@@ -1,0 +1,17 @@
+---
+- name: Verifier que le systeme est supporte
+  ansible.builtin.fail:
+    msg: "Le role ansible-role-wordpress supporte uniquement Debian/Ubuntu et RedHat/Rocky."
+  when: ansible_os_family not in ["Debian", "RedHat"]
+
+- name: Installer les prerequis
+  ansible.builtin.include_tasks: install.yml
+
+- name: Configurer MariaDB
+  ansible.builtin.include_tasks: mariadb.yml
+
+- name: Installer WordPress
+  ansible.builtin.include_tasks: wordpress.yml
+
+- name: Configurer Apache
+  ansible.builtin.include_tasks: apache.yml

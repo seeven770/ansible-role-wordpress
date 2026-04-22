@@ -1,0 +1,33 @@
+---
+- name: Mettre a jour le cache apt sur Debian
+  ansible.builtin.apt:
+    update_cache: true
+  when: ansible_os_family == "Debian"
+
+- name: Mettre a jour le cache dnf sur RedHat
+  ansible.builtin.dnf:
+    update_cache: true
+  when: ansible_os_family == "RedHat"
+
+- name: Installer les paquets WordPress sur Debian
+  ansible.builtin.apt:
+    name: "{{ wordpress_packages }}"
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Installer les paquets WordPress sur RedHat
+  ansible.builtin.dnf:
+    name: "{{ wordpress_packages }}"
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Creer les repertoires WordPress
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ wordpress_apache_user }}"
+    group: "{{ wordpress_apache_group }}"
+    mode: "0755"
+  loop:
+    - "{{ wordpress_install_parent }}"
+    - "{{ wordpress_install_dir }}"
